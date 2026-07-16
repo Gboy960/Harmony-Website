@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Harmony Massage & Beauty | Natalia de Jongh</title>
+  <meta name="description" content="Book a massage or beauty treatment with Natalia de Jongh. Swedish massage, deep tissue, facials, manicures and more. Cape Town." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- NAV -->
+  <header class="nav" id="nav">
+    <a href="#home" class="nav-brand">
+      <span class="nav-brand-main">Harmony</span>
+      <span class="nav-brand-sub">Massage &amp; Beauty</span>
+    </a>
+    <nav class="nav-links" id="nav-links">
+      <a href="#services">Services</a>
+      <a href="#about">About</a>
+      <a href="#booking">Book now</a>
+      <a href="#contact">Contact</a>
+      <a href="account.html" class="nav-account" id="nav-account-link">My account</a>
+    </nav>
+    <button class="hamburger" id="hamburger" aria-label="Open menu">
+      <span></span><span></span><span></span>
+    </button>
+  </header>
+
+  <!-- MOBILE MENU -->
+  <div class="mobile-menu" id="mobile-menu">
+    <a href="#services" onclick="closeMenu()">Services</a>
+    <a href="#about" onclick="closeMenu()">About</a>
+    <a href="#booking" onclick="closeMenu()">Book now</a>
+    <a href="#contact" onclick="closeMenu()">Contact</a>
+    <a href="account.html" onclick="closeMenu()">My account</a>
+  </div>
+
+  <!-- HERO -->
+  <section class="hero" id="home">
+    <div class="hero-content">
+      <p class="hero-eyebrow">Certified massage therapist &amp; beauty specialist</p>
+      <h1 class="hero-title">Your moment<br><em>of calm awaits</em></h1>
+      <p class="hero-body">Personalised treatments in a peaceful, one-on-one setting. Every session is tailored to you — no rushing, no interruptions.</p>
+      <div class="hero-actions">
+        <a href="#booking" class="btn btn-primary">Book a session</a>
+        <a href="#services" class="btn btn-ghost">See services</a>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="hero-card">
+        <div class="hc-avatar">NJ</div>
+        <div class="hc-name">Natalia de Jongh</div>
+        <div class="hc-title">Your therapist</div>
+        <div class="hc-badge">Accepting bookings</div>
+        <div class="hc-stats">
+          <div class="hc-stat"><span class="hc-num">5+</span><span class="hc-lbl">Years experience</span></div>
+          <div class="hc-stat"><span class="hc-num">100+</span><span class="hc-lbl">Happy clients</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section class="services" id="services">
+    <div class="container">
+      <div class="section-header">
+        <p class="eyebrow">What we offer</p>
+        <h2>Treatments</h2>
+        <p class="section-sub">Each service is performed by Natalia personally — you'll always know who's caring for you.</p>
+      </div>
+      <div class="services-grid">
+
+        <div class="svc-card" data-service="Swedish Massage" data-price="380" data-duration="60">
+          <div class="svc-icon">🫧</div>
+          <div class="svc-info">
+            <h3>Swedish massage</h3>
+            <p>A full-body relaxation massage using long, flowing strokes to ease tension and improve circulation.</p>
+            <div class="svc-meta"><span>60 min</span><span class="svc-price">R380</span></div>
+          </div>
+          <button class="svc-book" onclick="selectService('Swedish Massage',380,60)">Book</button>
+        </div>
+
+        <div class="svc-card" data-service="Deep Tissue" data-price="420" data-duration="75">
+          <div class="svc-icon">💆</div>
+          <div class="svc-info">
+            <h3>Deep tissue</h3>
+            <p>Targets deeper muscle layers to relieve chronic tension, sports strain, and postural issues.</p>
+            <div class="svc-meta"><span>75 min</span><span class="svc-price">R420</span></div>
+          </div>
+          <button class="svc-book" onclick="selectService('Deep Tissue',420,75)">Book</button>
+        </div>
+
+        <div class="svc-card" data-service="Hot Stone" data-price="480" data-duration="90">
+          <div class="svc-icon">🪨</div>
+          <div class="svc-info">
+            <h3>Hot stone massage</h3>
+            <p>Warm basalt stones melt away tension while improving blood flow and promoting deep relaxation.</p>
+            <div class="svc-meta"><span>90 min</span><span class="svc-price">R480</span></div>
+          </div>
+          <button class="svc-book" onclick="selectService('Hot Stone',480,90)">Book</button>
+        </div>
+
+        <div class="svc-card" data-service="Facial" data-price="280" data-duration="45">
+          <div class="svc-icon">✨</div>
+          <div class="svc-info">
+            <h3>Rejuvenating facial</h3>
+            <p>Cleanse, exfoliate, and nourish. Tailored to your skin type for a natural, healthy glow.</p>
+            <div class="svc-meta"><span>45 min</span><span class="svc-price">R280</span></div>
+          </div>
+          <button class="svc-book" onclick="selectService('Facial',280,45)">Book</button>
+        </div>
+
+        <div class="svc-card" data-service="Manicure" data-price="180" data-duration="40">
+          <div class="svc-icon">💅</div>
+          <div class="svc-info">
+            <h3>Manicure</h3>
+            <p>Shape, buff, and polish — classic or gel finish. Includes a relaxing hand and wrist massage.</p>
+            <div class="svc-meta"><span>40 min</span><span class="svc-price">R180</span></div>
+          </div>
+          <button class="svc-book" onclick="selectService('Manicure',180,40)">Book</button>
+        </div>
+
+        <div class="svc-card" data-service="Pedicure" data-price="200" data-duration="50">
+          <div class="svc-icon">🦶</div>
+          <div class="svc-info">
+            <h3>Pedicure</h3>
+            <p>Soak, scrub, shape, and polish. Feet treated to a full soak and massage. Pure indulgence.</p>
+            <div class="svc-meta"><span>50 min</span><span class="svc-price">R200</span></div>
+          </div>
+          <button class="svc-book" onclick="selectService('Pedicure',200,50)">Book</button>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="about" id="about">
+    <div class="container about-inner">
+      <div class="about-visual">
+        <div class="about-card">
+          <div class="about-initials">NJ</div>
+          <blockquote class="about-quote">"I believe every person deserves to feel genuinely cared for. I take time to listen, adapt, and make sure each session feels like it was made just for you."</blockquote>
+          <div class="about-sig">— Natalia de Jongh</div>
+        </div>
+      </div>
+      <div class="about-text">
+        <p class="eyebrow">About Natalia</p>
+        <h2>A personal touch,<br><em>every time</em></h2>
+        <p>Natalia de Jongh is a certified massage therapist and beauty specialist with over eight years of experience. She runs Harmony as a solo practice — meaning you'll always be treated by Natalia herself, never a stranger.</p>
+        <p>Her approach blends technical skill with genuine warmth. Whether you're coming in for deep relief or pure relaxation, she adapts every session to what your body needs that day.</p>
+        <div class="about-certs">
+          <div class="cert">&#10003; Massage therapist (SAMA)</div>
+          <div class="cert">&#10003; Qualified beauty specialist</div>
+        </div>
+        <a href="#booking" class="btn btn-primary">Book with Natalia</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- BOOKING -->
+  <section class="booking-section" id="booking">
+    <div class="container">
+      <div class="section-header">
+        <p class="eyebrow">Ready when you are</p>
+        <h2>Book an appointment</h2>
+        <p class="section-sub">Fill in your details and Natalia will confirm your booking by WhatsApp or email within a few hours.</p>
+      </div>
+
+      <!-- SETUP NOTICE — remove this div once Formspree is configured -->
+      <!-- <div class="setup-notice" id="setup-notice">
+        <strong>⚙️ Email not yet connected.</strong>
+        To receive booking emails, <a href="https://formspree.io" target="_blank" rel="noopener">create a free Formspree account</a>,
+        copy your Form ID, and replace <code>YOUR_FORM_ID</code> in <code>index.html</code> (line ~175).
+        <button onclick="document.getElementById('setup-notice').style.display='none'">✕</button>
+      </div> -->
+
+      <!--
+        ══════════════════════════════════════════════════════════════
+        SETUP: To activate real email notifications, do this once:
+
+        1. Go to https://formspree.io and create a free account.
+        2. Click "New form", give it a name (e.g. "Harmony Bookings").
+        3. Copy the Form ID from the URL — it looks like: xkgjwqnp
+        4. Replace YOUR_FORM_ID below with your actual ID.
+        5. Formspree will email natalia@harmonymassage.co.za every time
+           someone submits a booking. First submission triggers a
+           one-time email verification — just click the link.
+        ══════════════════════════════════════════════════════════════
+      -->
+      <form class="booking-form" id="booking-form" data-formspree="maqrqwol" novalidate>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="fname">First name</label>
+            <input type="text" id="fname" name="fname" placeholder="Your first name" required />
+            <span class="field-error" id="fname-err">Please enter your name.</span>
+          </div>
+          <div class="form-group">
+            <label for="lname">Last name</label>
+            <input type="text" id="lname" name="lname" placeholder="Your last name" required />
+            <span class="field-error" id="lname-err">Please enter your last name.</span>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="email">Email address</label>
+            <input type="email" id="email" name="email" placeholder="you@example.com" required />
+            <span class="field-error" id="email-err">Please enter a valid email.</span>
+          </div>
+          <div class="form-group">
+            <label for="phone">WhatsApp / phone</label>
+            <input type="tel" id="phone" name="phone" placeholder="+27 82 000 0000" required />
+            <span class="field-error" id="phone-err">Please enter your number.</span>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="service">Service</label>
+            <select id="service" name="service" required>
+              <option value="">Choose a service…</option>
+              <option value="Swedish Massage — R380 (60 min)">Swedish massage — R380 · 60 min</option>
+              <option value="Deep Tissue — R420 (75 min)">Deep tissue — R420 · 75 min</option>
+              <option value="Hot Stone Massage — R480 (90 min)">Hot stone massage — R480 · 90 min</option>
+              <option value="Facial — R280 (45 min)">Facial — R280 · 45 min</option>
+              <option value="Manicure — R180 (40 min)">Manicure — R180 · 40 min</option>
+              <option value="Pedicure — R200 (50 min)">Pedicure — R200 · 50 min</option>
+            </select>
+            <span class="field-error" id="service-err">Please choose a service.</span>
+          </div>
+          <div class="form-group">
+            <label for="bdate">Preferred date</label>
+            <input type="date" id="bdate" name="bdate" required />
+            <span class="field-error" id="bdate-err">Please pick a date.</span>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="btime">Preferred time</label>
+            <select id="btime" name="btime" required>
+              <option value="">Choose a time…</option>
+              <option value="08:00">08:00</option>
+              <option value="09:00">09:00</option>
+              <option value="10:00">10:00</option>
+              <option value="11:00">11:00</option>
+              <option value="12:00">12:00</option>
+              <option value="13:00">13:00</option>
+              <option value="14:00">14:00</option>
+              <option value="15:00">15:00</option>
+              <option value="16:00">16:00</option>
+            </select>
+            <span class="field-error" id="btime-err">Please choose a time.</span>
+          </div>
+          <div class="form-group">
+            <label for="notes">Notes <span class="optional">(optional)</span></label>
+            <input type="text" id="notes" name="notes" placeholder="Allergies, preferences, special requests…" />
+          </div>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-full">Send booking request</button>
+      </form>
+
+      <!-- SUCCESS STATE -->
+      <div class="booking-success" id="booking-success">
+        <div class="success-icon">&#10003;</div>
+        <h3>Request sent!</h3>
+        <p>Thank you, <strong id="success-name"></strong>. Natalia will confirm your <strong id="success-service"></strong> appointment via WhatsApp or email within a few hours.</p>
+        <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:4px;">
+          <button class="btn btn-ghost" onclick="resetForm()">Book another session</button>
+          <a href="account.html" class="btn btn-primary">View my bookings</a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="contact" id="contact">
+    <div class="container contact-inner">
+      <div>
+        <p class="eyebrow">Get in touch</p>
+        <h2>Find us</h2>
+        <div class="contact-details">
+          <div class="contact-item">
+            <span class="contact-icon">📍</span>
+            <div>
+              <strong>Location</strong>
+              <p>Springbok, Northern Cape<br>Exact address shared on booking confirmation</p>
+            </div>
+          </div>
+          <div class="contact-item">
+            <span class="contact-icon">📱</span>
+            <div>
+              <strong>WhatsApp</strong>
+              <p><a href="https://wa.me/27820000000" target="_blank" rel="noopener">+27 82 000 0000</a></p>
+            </div>
+          </div>
+          <div class="contact-item">
+            <span class="contact-icon">📧</span>
+            <div>
+              <strong>Email</strong>
+              <p><a href="mailto:natalia@harmonymassage.co.za">natalia@harmonymassage.co.za</a></p>
+            </div>
+          </div>
+          <div class="contact-item">
+            <span class="contact-icon">🕐</span>
+            <div>
+              <strong>Hours</strong>
+              <p>Mon – Fri: 8:00 – 17:00<br>Sat: 9:00 – 14:00<br>Sun: By appointment</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="contact-cta">
+        <div class="cta-card">
+          <p class="cta-label">Chat directly on WhatsApp</p>
+          <h3>Have a question before you book?</h3>
+          <p>Natalia is happy to answer any questions about treatments, pricing, or what to expect.</p>
+          <a href="https://wa.me/27820000000?text=Hi%20Natalia%2C%20I'd%20like%20to%20find%20out%20more%20about%20your%20treatments." target="_blank" rel="noopener" class="btn btn-primary">
+            Message on WhatsApp
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>
+        <div class="footer-brand">Harmony Massage &amp; Beauty</div>
+        <div class="footer-sub">by Natalia de Jongh</div>
+      </div>
+      <div class="footer-links">
+        <a href="#services">Services</a>
+        <a href="#about">About</a>
+        <a href="#booking">Book</a>
+        <a href="#contact">Contact</a>
+      </div>
+      <p class="footer-copy">&copy; 2025 Harmony Massage &amp; Beauty. All rights reserved. &nbsp;·&nbsp; <a href="admin.html" style="color:var(--sage);opacity:.6;text-decoration:none;" title="Admin">Admin</a></p>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

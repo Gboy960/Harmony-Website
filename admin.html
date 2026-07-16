@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin — Harmony Massage & Beauty</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/admin.css" />
+</head>
+<body>
+
+  <!-- LOGIN -->
+  <div id="login-screen">
+    <div class="login-card">
+      <div class="login-logo">
+        <div class="login-avatar">NJ</div>
+        <div class="login-brand">Harmony</div>
+        <div class="login-sub">Massage &amp; Beauty &mdash; Admin</div>
+      </div>
+      <form id="login-form" novalidate>
+        <div class="lform-group">
+          <label for="l-user">Username</label>
+          <input type="text" id="l-user" autocomplete="username" placeholder="natalia" />
+        </div>
+        <div class="lform-group">
+          <label for="l-pass">Password</label>
+          <input type="password" id="l-pass" autocomplete="current-password" placeholder="••••••••" />
+        </div>
+        <div class="login-error" id="login-error">Incorrect username or password.</div>
+        <button type="submit" class="btn-login">Sign in</button>
+      </form>
+      <p class="login-hint">Default: <code>natalia</code> / <code>harmony2025</code> &mdash; change in <code>js/admin.js</code></p>
+    </div>
+  </div>
+
+  <!-- DASHBOARD -->
+  <div id="dashboard" style="display:none;">
+
+    <aside class="sidebar">
+      <div class="sb-brand">
+        <div class="sb-avatar">NJ</div>
+        <div>
+          <div class="sb-name">Natalia de Jongh</div>
+          <div class="sb-role">Admin</div>
+        </div>
+      </div>
+      <nav class="sb-nav">
+        <button class="sb-link active" data-view="bookings">
+          <span class="sb-icon">📅</span> All bookings
+        </button>
+        <button class="sb-link" data-view="upcoming">
+          <span class="sb-icon">⏰</span> Upcoming
+        </button>
+        <button class="sb-link" data-view="stats">
+          <span class="sb-icon">📊</span> Overview
+        </button>
+      </nav>
+      <div class="sb-footer">
+        <a href="index.html" class="sb-site-link">&#8592; Back to website</a>
+        <button class="sb-logout" onclick="logout()">Sign out</button>
+      </div>
+    </aside>
+
+    <main class="dash-main">
+      <header class="dash-topbar">
+        <div>
+          <h1 class="dash-title" id="dash-title">All bookings</h1>
+          <p class="dash-subtitle" id="dash-subtitle">Every appointment submitted through the website</p>
+        </div>
+        <div class="topbar-actions">
+          <input type="search" id="search-input" placeholder="Search name, service…" class="search-box" />
+          <button class="btn-add" onclick="openAddModal()">+ Add booking</button>
+        </div>
+      </header>
+
+      <!-- ALL BOOKINGS -->
+      <div id="view-bookings" class="dash-view active">
+        <div class="filter-bar">
+          <button class="filter-btn active" data-filter="all">All</button>
+          <button class="filter-btn" data-filter="pending">Pending</button>
+          <button class="filter-btn" data-filter="confirmed">Confirmed</button>
+          <button class="filter-btn" data-filter="completed">Completed</button>
+          <button class="filter-btn" data-filter="cancelled">Cancelled</button>
+        </div>
+        <div class="table-wrap">
+          <table class="bookings-table" id="bookings-table">
+            <thead>
+              <tr>
+                <th>Client</th>
+                <th>Service</th>
+                <th>Date</th>
+                <th>Time</th>
+                <th>Contact</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="bookings-tbody"></tbody>
+          </table>
+          <div class="empty-state" id="empty-state" style="display:none;">
+            <div class="empty-icon">📋</div>
+            <p>No bookings yet</p>
+            <span>They will appear here once clients book through the website.</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- UPCOMING -->
+      <div id="view-upcoming" class="dash-view">
+        <div id="upcoming-list" class="upcoming-list"></div>
+      </div>
+
+      <!-- STATS -->
+      <div id="view-stats" class="dash-view">
+        <div class="stats-grid">
+          <div class="stat-card"><div class="stat-num" id="s-total">0</div><div class="stat-lbl">Total bookings</div></div>
+          <div class="stat-card"><div class="stat-num" id="s-upcoming">0</div><div class="stat-lbl">Upcoming</div></div>
+          <div class="stat-card"><div class="stat-num" id="s-revenue">R0</div><div class="stat-lbl">Est. revenue</div></div>
+          <div class="stat-card"><div class="stat-num" id="s-popular">&#8212;</div><div class="stat-lbl">Most booked service</div></div>
+        </div>
+        <div class="service-breakdown" id="service-breakdown"></div>
+      </div>
+    </main>
+  </div>
+
+  <!-- DETAIL MODAL -->
+  <div class="modal-overlay" id="modal-overlay" onclick="closeModal()"></div>
+  <div class="modal" id="booking-modal">
+    <div class="modal-header">
+      <h2 id="modal-title">Booking details</h2>
+      <button class="modal-close" onclick="closeModal()">&#10005;</button>
+    </div>
+    <div class="modal-body" id="modal-body"></div>
+    <div class="modal-footer" id="modal-footer"></div>
+  </div>
+
+  <!-- ADD MODAL -->
+  <div class="modal-overlay" id="add-overlay" onclick="closeAddModal()"></div>
+  <div class="modal" id="add-modal">
+    <div class="modal-header">
+      <h2>Add booking manually</h2>
+      <button class="modal-close" onclick="closeAddModal()">&#10005;</button>
+    </div>
+    <div class="modal-body">
+      <form id="add-form" novalidate>
+        <div class="mform-row">
+          <div class="mform-group"><label>First name</label><input type="text" id="a-fname" placeholder="First name" /></div>
+          <div class="mform-group"><label>Last name</label><input type="text" id="a-lname" placeholder="Last name" /></div>
+        </div>
+        <div class="mform-row">
+          <div class="mform-group"><label>Email</label><input type="email" id="a-email" placeholder="client@email.com" /></div>
+          <div class="mform-group"><label>Phone / WhatsApp</label><input type="tel" id="a-phone" placeholder="+27 82 000 0000" /></div>
+        </div>
+        <div class="mform-row">
+          <div class="mform-group">
+            <label>Service</label>
+            <select id="a-service">
+              <option value="">Choose…</option>
+              <option value="Swedish Massage|380|60">Swedish massage — R380 · 60 min</option>
+              <option value="Deep Tissue|420|75">Deep tissue — R420 · 75 min</option>
+              <option value="Hot Stone Massage|480|90">Hot stone — R480 · 90 min</option>
+              <option value="Facial|280|45">Facial — R280 · 45 min</option>
+              <option value="Manicure|180|40">Manicure — R180 · 40 min</option>
+              <option value="Pedicure|200|50">Pedicure — R200 · 50 min</option>
+            </select>
+          </div>
+          <div class="mform-group">
+            <label>Status</label>
+            <select id="a-status">
+              <option value="pending">Pending</option>
+              <option value="confirmed">Confirmed</option>
+              <option value="completed">Completed</option>
+              <option value="cancelled">Cancelled</option>
+            </select>
+          </div>
+        </div>
+        <div class="mform-row">
+          <div class="mform-group"><label>Date</label><input type="date" id="a-date" /></div>
+          <div class="mform-group">
+            <label>Time</label>
+            <select id="a-time">
+              <option value="">Choose…</option>
+              <option>08:00</option><option>09:00</option><option>10:00</option>
+              <option>11:00</option><option>12:00</option><option>13:00</option>
+              <option>14:00</option><option>15:00</option><option>16:00</option>
+            </select>
+          </div>
+        </div>
+        <div class="mform-group"><label>Notes</label><input type="text" id="a-notes" placeholder="Any notes…" /></div>
+        <div class="add-error" id="add-error"></div>
+        <button type="submit" class="btn-save">Save booking</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="js/admin.js"></script>
+</body>
+</html>
